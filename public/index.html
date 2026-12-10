@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101326" />
+  <title>GoTicket — Book your next journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">G</span> go<span>ticket</span></a>
+    <nav><a href="#explore">Explore</a><a href="#how">How it works</a></nav>
+    <a class="top-cta" href="#explore">Find tickets <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> YOUR PLANS, ONE PLACE</div>
+        <h1>Make time for<br><span>the good stuff.</span></h1>
+        <p>Big-screen nights, weekend getaways or the journey home. Find your next ticket in a few clicks.</p>
+        <a class="hero-link" href="#explore">Start exploring <span>↓</span></a>
+      </div>
+      <div class="hero-art" aria-label="Ticket illustration">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="ticket ticket-back"><span>ADMIT ONE</span><b>✦</b></div>
+        <div class="ticket ticket-front"><div class="ticket-top"><span>GOTICKET</span><span>№ 0248</span></div><div class="ticket-symbol">✦</div><strong>YOUR NEXT<br>ADVENTURE</strong><div class="ticket-bottom"><span>GOOD TIMES AHEAD</span><span>••••••••</span></div></div>
+        <div class="floating-chip chip-one">✦ &nbsp; Easy booking</div><div class="floating-chip chip-two">↗ &nbsp; Go anywhere</div>
+      </div>
+    </section>
+
+    <section class="booking-section" id="explore">
+      <div class="section-heading"><div><div class="eyebrow">PICK YOUR EXPERIENCE</div><h2>Where to next?</h2></div><span class="section-note">One hub. Three ways to go.</span></div>
+      <div class="booking-shell">
+        <div class="tabs" role="tablist" aria-label="Ticket type">
+          <button class="tab active" data-category="movies" role="tab"><span>▣</span> Movies</button>
+          <button class="tab" data-category="trains" role="tab"><span>↝</span> Trains</button>
+          <button class="tab" data-category="buses" role="tab"><span>▰</span> Buses</button>
+        </div>
+        <div class="search-panel">
+          <div class="search-intro"><div class="category-icon" id="categoryIcon">▣</div><div><h3 id="panelTitle">Find a movie</h3><p id="panelSubtitle">Pick a film and make it a night.</p></div></div>
+          <form id="searchForm" class="search-form">
+            <label class="field"><span id="fromLabel">CITY / CINEMA</span><input id="fromInput" placeholder="Search movies or cinemas" autocomplete="off"></label>
+            <label class="field" id="toField"><span>LOCATION</span><input id="toInput" placeholder="Area or landmark"></label>
+            <label class="field date-field"><span>DATE</span><input id="dateInput" type="date" required></label>
+            <button class="search-button" type="submit">Search <span>→</span></button>
+          </form>
+        </div>
+        <div class="results-header"><div><span class="eyebrow">CURATED FOR YOU</span><h3 id="resultsTitle">Popular right now</h3></div><span class="result-count" id="resultCount">03 OPTIONS</span></div>
+        <div class="cards" id="results"></div>
+      </div>
+    </section>
+
+    <section class="how-section" id="how">
+      <div><div class="eyebrow">NO FUSS, JUST FUN</div><h2>Three steps.<br><span>Then you're off.</span></h2></div>
+      <div class="steps">
+        <article><span>01</span><h3>Choose your vibe</h3><p>Select movies, trains or buses and explore available options.</p></article>
+        <article><span>02</span><h3>Make it yours</h3><p>Pick a date, choose an option and add your booking details.</p></article>
+        <article><span>03</span><h3>You're all set</h3><p>Get an instant demo confirmation with your booking reference.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">G</span> go<span>ticket</span></a><span>Made for wherever life takes you. <span class="footer-star">✦</span></span><span>© 2026 GoTicket · Demo project</span></footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div class="eyebrow">ALMOST THERE</div><h2 id="modalTitle">Book your ticket</h2><p class="modal-sub" id="modalItem"></p>
+      <form id="bookingForm">
+        <label class="field"><span>YOUR NAME</span><input id="customerName" required placeholder="Enter your name"></label>
+        <div class="modal-row"><label class="field"><span>TRAVEL / SHOW DATE</span><input id="bookingDate" type="date" required></label><label class="field"><span id="quantityLabel">TICKETS</span><input id="quantity" type="number" min="1" max="10" value="1" required></label></div>
+        <button class="search-button modal-submit" type="submit">Confirm booking <span>→</span></button>
+      </form>
+      <div id="bookingMessage" class="booking-message" aria-live="polite"></div>
+      <p class="demo-note">Demo only · No payment will be collected.</p>
+    </section>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
